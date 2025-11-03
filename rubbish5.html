@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>count down</title>
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'poppins' sans-serif;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+            min-height: 100vh;
+            /* background-color: linear-gradient(to right, #174655, #0f2027); */
+            color: white;
+            background-color: #174655;
+            animation: low 3s linear;
+
+        }
+        .countdown{
+            text-align: center;
+        }
+        .countdown h2{
+            font-size: 7.5rem;
+            margin-bottom: 40px;
+        }
+        .timer{
+            display: flex;
+            justify-content: center;
+            gap:20px;
+        }
+        .timer-box{
+            background-color: rgba(255,255,255,0.1);
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow:0 8px 20px rgba(0, 0, 0, 0.3);
+            min-width:100px;
+        }
+        .timer-box .number{
+            display: block;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .timer-box .label{
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: #ccc;
+        }
+        @media (width:500px) {
+            .countdown>h2{
+                font-size: 3rem;
+                text-align: center;
+                /* margin-left: 70px; */
+                overflow: hidden;
+                overflow-y: hidden;
+                overflow-x: hidden;
+            }
+            .timer{
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                font-size: 10px;
+            }
+            .timer-box{
+                background-color: rgba(255,255,255,0.1);
+                padding: 25px 30px;
+                border-radius: 10px;
+                box-shadow:0 8px 20px rgba(0, 0, 0, 0.3);
+            }
+            .timer-box .number{
+                font-size: 1.5rem;
+            }
+            .timer-box .label{
+                font-size: 1.2rem;
+            }
+        }
+        @media (width:300px) {
+            .countdown>h2{
+                font-size: 2rem;
+                text-align: center;
+                margin-left: 10px;
+            }
+            .timer{
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .timer-box{
+                font-size:1.5rem;
+            }
+        }
+       @keyframes low {
+        0%{
+            opacity: 0;
+        }
+        50%{
+            opacity: 0.5;
+        }
+        100%{
+            opacity: 1;
+        }
+    }
+    </style>
+</head>
+<body>
+    <section class="countdown">
+        <h2>Time & Date</h2>
+        <div class="timer">
+             <div class="timer-box">
+                <span class="number" id="year">0000</span>
+                <span class="label">year</span>
+            </div>
+             <div class="timer-box">
+                <span class="number" id="month">00</span>
+                <span class="label">month</span>
+            </div>
+            <div class="timer-box">
+                <span class="number" id="days">00</span>
+                <span class="label">Date</span>
+            </div>
+            <div class="timer-box">
+                <span class="number" id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="timer-box">
+                <span class="number" id="minutes">00</span>
+                <span class="label">minutes</span>
+            </div>
+            <div class="timer-box">
+                <span class="number" id="secounds">00</span>
+                <span class="label">Secounds</span>
+            </div>
+        </div>
+    </section>
+    <script>
+        function updateClock(){
+            // set the target launch date.
+            let now = new Date;
+            console.log(now);
+
+            // get year
+            let year = now.getFullYear();
+            console.log(year);
+
+            // get month
+            let month = now.getMonth();
+            // month not correct so i added 1
+            month = month + 1;
+            console.log(month + 1);   
+
+            // get weeks
+            // let week = now.getUTCDay();
+            // console.log(week)
+
+            let day = now.getDate();
+            console.log(day);
+
+            // get current hour
+            let hour = now.getHours();
+            console.log(hour);
+
+            // get minutes
+            let minutes = now.getMinutes();
+            console.log(minutes);
+            
+            // get secounds 
+            let secounds = now.getSeconds();
+            console.log(secounds);
+
+            //  add 0 in front if needed
+            if(hour < 10){
+                hours = "0"+ hour;
+            }
+            if(minutes <10){
+                minutes = '0' + minutes;
+            }
+            if(secounds < 10){
+                secounds = '0' + secounds;
+            }
+            hours = hour%12;
+            if(hour ==0){
+                hour =12;
+            }
+            // display time
+
+            document.getElementById('year').innerHTML = year;
+            document.getElementById('month').innerHTML = month;
+            document.getElementById('days').innerHTML = day;
+            document.getElementById('hours').innerHTML = hour;
+            document.getElementById('minutes').innerHTML= minutes;
+            document.getElementById('secounds').innerHTML = secounds;
+        }
+        updateClock();
+        setInterval(updateClock),1000;
+    </script>
+</body>
+</html>
